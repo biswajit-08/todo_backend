@@ -7,6 +7,7 @@ import connectDB from './database/db.js';
 import cookieParser from 'cookie-parser';
 import errormiddleware from './middlewares/error.middleware.js';
 import bcrypt from 'bcryptjs';
+import toDoRouter from './routes/to_do_routes.js';
 
 
 const app = express(); // Create an Express application
@@ -18,7 +19,7 @@ app.use(cookieParser()); // Middleware to parse cookies
 app.use('/api/v1/auth', authRouter); // Use the auth router for /auth routes
 app.use('/api/v1/users', userRouter); // Use the user router for /users routes
 app.use('/api/v1/subscriptions', subscriptionRouter); // Use the subscription router for /subscriptions routes 
-
+app.use('/api/v1/to-dos', toDoRouter); // Use the to-do router for /to-dos routes
 
 app.use(errormiddleware); // Use the error handling middleware
 
